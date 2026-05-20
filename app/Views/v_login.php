@@ -5,13 +5,18 @@
 $username = [
     'name' => 'username',
     'id' => 'username',
-    'class' => 'form-control'
+    'class' => 'form-control',
+    'required' => 'required',
+    'minlength' => '6'
 ];
 
 $password = [
     'name' => 'password',
     'id' => 'password',
-    'class' => 'form-control'
+    'class' => 'form-control',
+    'required' => 'required',
+    'minlength' => '7',
+    'inputmode' => 'numeric'
 ];
 ?>
 
@@ -37,20 +42,19 @@ $password = [
                     <p class="text-center small">Enter your username & password to login</p>
                   </div>
 
-                    <?php
+<?php
 if (session()->getFlashData('failed')) {
 ?>
-    <div class="col-12 alert alert-danger" role="alert">
-        <hr>
-        <p class="mb-0">
-            <?= session()->getFlashData('failed') ?>
-        </p>
+   <div class="alert alert-danger" role="alert">
+        <?= session()->getFlashData('failed') ?>
     </div>
 <?php
 }
 ?>
 
-               <?= form_open('login', 'class = "row g-3 needs-validation"') ?>
+
+              <?= form_open('login', 'class="row g-3 needs-validation" novalidate') ?>
+
 
 <div class="col-12">
     <label for="yourUsername" class="form-label">Username</label>
