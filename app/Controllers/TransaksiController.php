@@ -17,7 +17,7 @@ protected $transactionDetailModel;
 
 public function __construct()
 {
-    helper(['number', 'form']);
+     helper(['number', 'form', 'transaksi']);
     $this->cart = service('cart');
     $this->transactionModel = new TransactionModel();
 $this->transactionDetailModel = new TransactionDetailModel(); 
@@ -178,15 +178,19 @@ public function buy()
     }
 
     $ongkir = (int) $this->request->getPost('ongkir');
+    $kupon_code = $this->request->getPost('kupon_code');
 
     $transaction = [
-        'username'    => $this->request->getPost('username'),
-        'alamat'      => $this->request->getPost('alamat'),
-        'ongkir'      => $ongkir,
-        'total_harga' => $subtotal + $ongkir,
-        'status'      => 0, 
-    ];
-
+         'username'     => $this->request->getPost('username'),
+        'alamat'       => $this->request->getPost('alamat'),
+        'ongkir'       => $ongkir,
+        'total_harga'  => $subtotal,
+        'status'       => 0,
+        'biaya_admin'  => hitung_biaya_admin($subtotal),
+        'kupon_code'   => $kupon_code ?: null,
+        'diskon_kupon' => hitung_diskon_kupon($subtotal, $kupon_code),
+        'cashback'     => hitung_cashback($subtotal),
+     ];
     // insert transaction
     if (!$this->transactionModel->insert($transaction)) {
         $db->transRollback();

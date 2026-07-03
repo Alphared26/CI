@@ -25,7 +25,7 @@ History Transaksi Pembelian <strong><?= $username ?></strong>
                         <th scope="row"><?= $index + 1 ?></th>
                         <td><?= $item['id'] ?></td>
                         <td><?= $item['created_at'] ?></td>
-                        <td><?= number_to_currency($item['total_harga'], 'IDR') ?></td>
+                        <td>IDR <?= number_format($item['total_harga'] - $item['diskon_kupon'] + $item['biaya_admin'] + $item['ongkir'], 0, '.', ',') ?></td>
                         <td><?= $item['alamat'] ?></td>
                         <td>
                             <?= ($item['status'] == "1")
@@ -73,14 +73,47 @@ History Transaksi Pembelian <strong><?= $username ?></strong>
                                 <?php endif; ?>
 
                                 <strong><?= $item2['nama'] ?></strong>
-                                <?= number_to_currency($item2['harga'], 'IDR') ?>
+                                <span class="text-muted">IDR <?= number_format($item2['harga'], 0, '.', ',') ?></span>
                                 <br>
                                 <?= "(" . $item2['jumlah'] . " pcs)" ?><br>
-                                <?= number_to_currency($item2['subtotal_harga'], 'IDR') ?>
+                                <span class="fw-semibold">IDR <?= number_format($item2['subtotal_harga'], 0, '.', ',') ?></span>
                                 <hr>
                             <?php endforeach; ?>
                         <?php endif; ?>
-                        Ongkir <?= number_to_currency($item['ongkir'], 'IDR') ?>
+                        
+                        <div class="mt-3 pt-2 border-top">
+                            <h6 class="fw-bold mb-2 text-primary" style="font-size: 0.95rem;">Rincian Biaya</h6>
+                            <table class="table table-sm table-borderless mb-0" style="font-size: 0.9rem;">
+                                <tr>
+                                    <td class="text-secondary p-0">Subtotal</td>
+                                    <td class="text-end text-dark fw-semibold p-0">IDR <?= number_format($item['total_harga'], 0, '.', ',') ?></td>
+                                </tr>
+                                <tr class="text-danger">
+                                    <td class="p-0">Diskon Kupon<?= !empty($item['kupon_code']) ? ' (' . $item['kupon_code'] . ')' : '' ?></td>
+                                    <td class="text-end p-0">-IDR <?= number_format($item['diskon_kupon'], 0, '.', ',') ?></td>
+                                </tr>
+                                <tr>
+                                    <td class="text-secondary p-0">Biaya Admin</td>
+                                    <td class="text-end text-dark p-0">IDR <?= number_format($item['biaya_admin'], 0, '.', ',') ?></td>
+                                </tr>
+                                <tr class="text-success">
+                                    <td class="p-0">Cashback</td>
+                                    <td class="text-end p-0">IDR <?= number_format($item['cashback'], 0, '.', ',') ?></td>
+                                </tr>
+                                <tr>
+                                    <td class="text-secondary p-0">Ongkos Kirim</td>
+                                    <td class="text-end text-dark p-0">IDR <?= number_format($item['ongkir'], 0, '.', ',') ?></td>
+                                </tr>
+                                <tr class="text-primary fw-semibold border-top">
+                                    <td class="py-1">Subtotal (+Admin-Kupon)</td>
+                                    <td class="text-end py-1">IDR <?= number_format($item['total_harga'] - $item['diskon_kupon'] + $item['biaya_admin'], 0, '.', ',') ?></td>
+                                </tr>
+                                <tr class="fw-bold border-top" style="font-size: 0.95rem;">
+                                    <td class="pt-2">Grand Total</td>
+                                    <td class="text-end text-dark pt-2">IDR <?= number_format($item['total_harga'] - $item['diskon_kupon'] + $item['biaya_admin'] + $item['ongkir'], 0, '.', ',') ?></td>
+                                </tr>
+                            </table>
+                        </div>
                     </div>
                 </div>
             </div>
